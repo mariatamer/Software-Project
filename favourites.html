@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHAYT · Favourite items</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body data-page="favourites">
+
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Page title -->
+    <section class="page-head">
+      <div class="container">
+        <h1 class="t-h1">Favourite items</h1>
+        <p class="t-body-m page-head__text" id="fav-count"></p>
+      </div>
+    </section>
+
+    <!-- Products the shopper hearted -->
+    <section class="section" id="fav-content" hidden>
+      <div class="container">
+        <div class="product-grid" id="fav-grid"></div>
+      </div>
+    </section>
+
+    <!-- Empty state -->
+    <section class="container cart-empty" id="fav-empty" hidden>
+      <div class="cart-empty__icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      </div>
+      <h2 class="t-h2">No favourite items yet</h2>
+      <p class="t-body-m">Tap the heart on any piece you love and it will wait for you here.</p>
+      <div class="cart-empty__actions">
+        <a class="btn btn--primary" href="index.html#best-sellers">Start shopping</a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/products.js"></script>
+  <script type="module" src="js/favourites-page.js"></script>
+</body>
+</html>

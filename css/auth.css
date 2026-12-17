@@ -1,0 +1,139 @@
+/* =====================================================
+   KHAYT · css/auth.css
+   Login and Register: photo on the left, form on the right.
+   ===================================================== */
+
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* ---------- Photo side ---------- */
+.auth__visual {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  background: var(--color-bg-subtle);
+  overflow: hidden;
+}
+.auth__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.auth__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28, 26, 23, 0.6), transparent 40%);
+}
+.auth__quote {
+  position: absolute;
+  inset-inline: var(--space-8);
+  bottom: var(--space-8);
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2);
+  color: var(--color-text-inverse);
+}
+
+/* ---------- Form side ---------- */
+.auth__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+}
+.auth__wrap {
+  width: 100%;
+  max-width: 400px;
+  display: grid;
+  gap: var(--space-5);
+}
+.auth__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: fit-content;
+  font-size: var(--fs-body-s);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+}
+.auth__back:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+
+.logo--lg .logo__mark {
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  border-color: var(--color-brand-accent);
+}
+.logo--lg .logo__word {
+  font-size: 36px;
+}
+
+.auth__head {
+  display: grid;
+  gap: var(--space-2);
+}
+.auth__head p {
+  color: var(--color-text-secondary);
+}
+
+.auth__form {
+  display: grid;
+  gap: var(--space-4);
+}
+.auth__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.auth__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-body-s);
+  color: var(--color-text-secondary);
+}
+.auth__divider::before,
+.auth__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-default);
+}
+.auth__social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.auth__switch {
+  text-align: center;
+  font-size: var(--fs-body-s);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Tablet and mobile: the photo becomes a short banner ---------- */
+@media (max-width: 1023px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+  .auth__visual {
+    position: relative;
+    height: 200px;
+  }
+  .auth__quote {
+    display: none;
+  }
+  .auth__panel {
+    padding: var(--space-6) var(--page-margin) var(--space-8);
+    align-items: flex-start;
+  }
+}

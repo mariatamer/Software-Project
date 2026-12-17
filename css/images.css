@@ -1,0 +1,53 @@
+/* =====================================================
+   KHAYT · css/images.css
+   Which part of each photo stays visible when the photo
+   is cropped to fit its frame.
+
+   object-position: X% Y%
+     X: 0% = left edge,  50% = middle, 100% = right edge
+     Y: 0% = top edge,   50% = middle, 100% = bottom edge
+   Lower Y shows more of the top (heads); higher Y shows more of the bottom.
+
+   ("body" is written first so these rules win over the others.)
+   ===================================================== */
+
+/* ---------- Home: the big photo at the top (the model is on the right) ---------- */
+body .hero__img {
+  object-position: right 8%;
+}
+
+/* ---------- Product page: the photo ----------
+   When a product has only one photo (no small thumbnails on the left),
+   the big photo takes the whole width instead of the narrow thumbnail column. */
+body .pdp__gallery:has(.pdp__thumbs:empty) {
+  grid-template-columns: 1fr;
+}
+
+/* ---------- All product photos ----------
+   (home cards, product page, cart, checkout, receipt):
+   keep the head and face, because heads are at the top of the photo */
+body .product-card__media img,
+body .pdp__main img,
+body .pdp__thumb img,
+body .cart-item__img img,
+body .mini-item__img img,
+body .receipt__img img {
+  object-position: center 12%;
+}
+
+/* ---------- Sale banner photo (the couple on the bench) ---------- */
+body .promo__media img {
+  object-position: 85% center;
+}
+
+/* ---------- Login and Register photo (the woman in the coat) ---------- */
+body .auth__visual img {
+  object-position: 40% center;
+}
+
+/* On tablet and mobile the auth photo is a short banner: show the upper part */
+@media (max-width: 1023px) {
+  body .auth__visual img {
+    object-position: 45% 22%;
+  }
+}

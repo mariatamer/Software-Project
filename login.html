@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHAYT · Log in</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body data-page="login">
+
+  <main class="auth">
+    <div class="auth__visual">
+      <img src="images/auth-register.jpg" alt="">
+      <div class="auth__quote">
+        <p class="t-h3" style="font-weight: var(--fw-regular)">Quiet, well-made clothing for every day.</p>
+        <p class="t-caption">KHAYT — designed in Cairo</p>
+      </div>
+    </div>
+
+    <div class="auth__panel">
+      <div class="auth__wrap">
+        <a class="auth__back" href="index.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          Back to shop
+        </a>
+
+        <a class="logo logo--lg" href="index.html" aria-label="KHAYT home">
+          <span class="logo__mark">K</span>
+          <span class="logo__word">KHAYT</span>
+        </a>
+
+        <div class="auth__head">
+          <h1 class="t-h2">Welcome back</h1>
+          <p class="t-body-m">Log in to track orders and check out faster.</p>
+        </div>
+
+        <form class="auth__form" id="login-form" novalidate>
+          <div class="field" data-field="email">
+            <label class="field__label" for="email">Email address</label>
+            <div class="field__control">
+              <input class="field__input" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-helper">
+              <span class="field__icon" aria-hidden="true"></span>
+            </div>
+            <p class="field__helper" id="email-helper"></p>
+          </div>
+
+          <div class="field" data-field="password">
+            <label class="field__label" for="password">Password</label>
+            <div class="field__control">
+              <input class="field__input" id="password" name="password" type="password" autocomplete="current-password" aria-describedby="password-helper">
+              <button class="field__toggle" type="button" data-toggle-password aria-label="Show password" aria-pressed="false"></button>
+            </div>
+            <p class="field__helper" id="password-helper"></p>
+          </div>
+
+          <div class="auth__row">
+            <label class="checkbox">
+              <input class="checkbox__input" type="checkbox" name="remember">
+              <span>Remember me</span>
+            </label>
+            <button class="link-button t-body-s" type="button" data-forgot>Forgot password?</button>
+          </div>
+
+          <button class="btn btn--primary btn--full" type="submit">Log in</button>
+        </form>
+
+        <p class="auth__divider">or continue with</p>
+        <div class="auth__social">
+          <button class="btn btn--secondary" type="button" data-social>Google</button>
+          <button class="btn btn--secondary" type="button" data-social>Apple</button>
+        </div>
+
+        <p class="auth__switch">New to KHAYT? <a class="link" href="register.html" data-keep-next>Create an account</a></p>
+        <a class="btn btn--ghost btn--full" href="index.html">Continue as guest</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/auth-page.js"></script>
+</body>
+</html>

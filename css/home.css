@@ -1,0 +1,19 @@
+/* =====================================================
+   KHAYT · css/home.css
+   Smooth scrolling to the sections of the Home page.
+   ===================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* The header is sticky, so leave room above the section title */
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

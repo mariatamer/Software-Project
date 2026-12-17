@@ -1,0 +1,145 @@
+/* =====================================================
+   KHAYT · css/tokens.css
+   Design tokens from tokens.json (palette v2).
+   Rule: never type a hex value in any other file.
+   ===================================================== */
+
+/* Which part of each photo stays visible (see images.css) */
+@import url("images.css");
+
+:root {
+  /* ---------- Colour: brand ---------- */
+  --color-brand-primary: #6B4F3A;
+  --color-brand-secondary: #6F7F5F;
+  --color-brand-accent: #C98262;
+
+  /* ---------- Colour: backgrounds ---------- */
+  --color-bg-page: #FFF8E7;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #F1EDE0;
+  --color-bg-inverse: #6B4F3A;
+  --color-bg-accent-subtle: #F7E6DC;
+  --color-bg-secondary-subtle: #E9EEE3;
+
+  /* ---------- Colour: text ---------- */
+  --color-text-primary: #6B4F3A;
+  --color-text-secondary: #5C6B4D;
+  --color-text-placeholder: #7A6A57;
+  --color-text-inverse: #FFF8E7;
+  --color-text-accent: #A05C3D;
+
+  /* ---------- Colour: borders ---------- */
+  --color-border-subtle: #E7DFCF;
+  --color-border-default: #D6CBB7;
+  --color-border-input: #7A6A57;
+  --color-border-focus: #A05C3D;
+
+  /* ---------- Colour: actions ---------- */
+  --color-action-primary-hover: #57402E;
+  --color-action-disabled-bg: #E7DFCF;
+
+  /* ---------- Colour: status ---------- */
+  --color-status-success: #2F7D4F;
+  --color-status-success-subtle: #E3F1E8;
+  --color-status-warning: #8A5A12;
+  --color-status-warning-subtle: #FBF0D9;
+  --color-status-error: #B3261E;
+  --color-status-error-subtle: #F9E3E1;
+
+  /* ---------- Font families ---------- */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-arabic: "Cairo", "Segoe UI", Tahoma, sans-serif;
+
+  /* ---------- Type scale (desktop) ---------- */
+  /* Letter-spacing: Figma % converted to em (1% = 0.01em) */
+  --fs-display: 72px;  --lh-display: 80px;  --ls-display: -0.01em;
+  --fs-h1: 48px;       --lh-h1: 56px;       --ls-h1: -0.005em;
+  --fs-h2: 36px;       --lh-h2: 44px;       --ls-h2: -0.005em;
+  --fs-h3: 28px;       --lh-h3: 36px;       --ls-h3: 0;
+  --fs-h4: 22px;       --lh-h4: 30px;       --ls-h4: 0;
+
+  --fs-body-l: 18px;   --lh-body-l: 28px;
+  --fs-body-m: 16px;   --lh-body-m: 24px;
+  --fs-body-s: 14px;   --lh-body-s: 22px;
+  --fs-caption: 12px;  --lh-caption: 16px;  --ls-caption: 0.02em;
+  --fs-label: 14px;    --lh-label: 20px;
+  --fs-price: 16px;    --lh-price: 24px;
+
+  --fs-button-l: 14px; --fs-button-m: 13px; --fs-button-s: 12px;
+  --lh-button: 16px;   --ls-button: 0.008em;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---------- Spacing (8-point scale) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
+
+  /* ---------- Radius ---------- */
+  --radius-hero: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-full: 8px;
+
+  /* ---------- Elevation (proposed values) ---------- */
+  --shadow-1: 0 1px 2px rgba(28, 26, 23, 0.06);
+  --shadow-2: 0 4px 12px rgba(28, 26, 23, 0.08);
+  --shadow-3: 0 16px 40px rgba(28, 26, 23, 0.16);
+
+  /* ---------- Layout (desktop defaults) ---------- */
+  --container-max: 1280px;
+  --page-margin: 80px;
+  --grid-gutter: 24px;
+  --product-columns: 4;
+
+  /* ---------- Sizes ---------- */
+  --field-height: 48px;
+  --button-height-l: 48px;
+  --button-height-m: 40px;
+  --button-height-s: 32px;
+  --touch-target: 44px;
+  --focus-ring: 2px solid var(--color-border-focus);
+}
+
+/* ---------- Tablet: 768px to 1279px ---------- */
+@media (max-width: 1279px) {
+  :root {
+    --page-margin: 32px;
+    --grid-gutter: 16px;
+    --product-columns: 3;
+  }
+}
+
+/* ---------- Mobile: below 768px ---------- */
+@media (max-width: 767px) {
+  :root {
+    --page-margin: 16px;
+    --grid-gutter: 16px;
+    --product-columns: 2;
+
+    /* Mobile type swap (the four Playfair styles) */
+    --fs-display: 40px; --lh-display: 48px; --ls-display: -0.005em;
+    --fs-h1: 32px;      --lh-h1: 40px;      --ls-h1: -0.005em;
+    --fs-h2: 26px;      --lh-h2: 34px;      --ls-h2: 0;
+    --fs-h3: 22px;      --lh-h3: 30px;      --ls-h3: 0;
+  }
+}
+
+/* ---------- Anything with the "hidden" attribute is really hidden ----------
+   Without this, an element whose CSS sets "display: flex" or "display: grid"
+   would still show up even though JavaScript marked it hidden. */
+[hidden] {
+  display: none !important;
+}

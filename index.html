@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHAYT · Wear the thread</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body data-page="home">
+
+  <!-- Announcement bar + header are injected here by js/main.js -->
+  <div id="site-header"></div>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+      <img class="hero__img" src="images/wear_the_thread.jpg" alt="">
+      <div class="container">
+        <div class="hero__content">
+          <p class="eyebrow">New season · SS 2027</p>
+          <h1 class="t-h1">Wear the thread.</h1>
+          <p class="t-body-l">Linen, cotton and wool essentials designed in Cairo — quiet shapes, honest prices, made to be worn on repeat.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#best-sellers">Shop now</a>
+            <a class="btn btn--secondary" href="#new-arrivals">New arrivals</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best sellers -->
+    <section class="section" id="best-sellers">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Most loved</p>
+            <h2 class="t-h2">Best sellers</h2>
+          </div>
+          <span class="link-arrow">Shop all <span aria-hidden="true">→</span></span>
+        </div>
+        <div class="product-grid" id="best-sellers-grid"></div>
+      </div>
+    </section>
+
+    <!-- Promo banner (the sale) -->
+    <section class="section section--tight" id="sale" style="padding-top: 0">
+      <div class="container">
+        <div class="promo">
+          <div class="promo__text">
+            <p class="eyebrow">Mid-season sale</p>
+            <h2 class="t-h3">Up to 30% off the linen edit</h2>
+            <p class="t-body-m">Breathable shirts, trousers and dresses for the warm months. Offer ends Sunday.</p>
+            <a class="btn btn--accent" href="#best-sellers">Shop the sale</a>
+          </div>
+          <div class="promo__media"><img src="images/shop_the_sale.jpg" alt=""></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New arrivals -->
+    <section class="section" id="new-arrivals" style="padding-top: var(--space-9)">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow">Just landed</p>
+            <h2 class="t-h2">New arrivals</h2>
+          </div>
+          <span class="link-arrow">View all new <span aria-hidden="true">→</span></span>
+        </div>
+        <div class="product-grid" id="new-arrivals-grid"></div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits">
+      <div class="container benefits__grid" id="benefits"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer is injected here by js/main.js -->
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/products.js"></script>
+
+  <!-- Small inline script: fills the benefits strip with icons -->
+  <script type="module">
+    import { icon } from "./js/icons.js";
+
+    const benefits = [
+      { icon: "truck",   title: "Free delivery",   desc: "On orders over EGP 1,500" },
+      { icon: "returns", title: "Easy returns",    desc: "14 days, no questions asked" },
+      { icon: "lock",    title: "Secure checkout", desc: "Encrypted payments & COD" },
+      { icon: "cash",    title: "Cash on delivery", desc: "Pay when your order arrives" },
+    ];
+
+    document.getElementById("benefits").innerHTML = benefits.map((b) => `
+      <div class="benefit">
+        <span class="benefit__icon">${icon(b.icon, 20)}</span>
+        <div><p class="benefit__title">${b.title}</p><p class="benefit__desc">${b.desc}</p></div>
+      </div>`).join("");
+  </script>
+</body>
+</html>
